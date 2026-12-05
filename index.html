@@ -7,10 +7,15 @@
 
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:site_name" content="Thiệp cưới — Hồng Nhung & Viết Khiêm" />
+  <meta property="og:url" content="https://phamvietkhiem.github.io/thiep-cuoi_cua_Nhung/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Thiệp cưới — Hồng Nhung & Viết Khiêm" />
-  <meta property="og:description" content="Trân trọng báo tin lễ thành hôn của chúng tôi — Hồng Nhung & Viết Khiêm." />
-  <meta property="og:image" content="./DSC02983.jpg" />
+  <meta property="og:description" content="Trân trọng báo tin lễ thành hôn của chúng tôi — 19.12.2026 tại Trung tâm tiệc cưới Tân An, Hải Phòng." />
+  <meta property="og:image" content="https://phamvietkhiem.github.io/thiep-cuoi_cua_Nhung/DSC02983.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Thiệp cưới Hồng Nhung &amp; Viết Khiêm" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,7 +81,6 @@
       z-index: 40;
     }
 
-    /* 1. Màn bìa & hiệu ứng mở thiệp */
     #cover {
       position: fixed;
       inset: 0;
@@ -248,7 +252,6 @@
       margin-bottom: 14px;
     }
 
-    /* 2. Khung vòm/oval mở đầu & Gia đình hai bên */
     .hero-arch-section {
       text-align: center;
       padding-top: 8px;
@@ -421,7 +424,6 @@
       margin: 2px 0;
     }
 
-    /* 3. Album dạng Stack / Coverflow 3D có bộ đếm x / 8 */
     .coverflow-box {
       position: relative;
       width: 100%;
@@ -517,7 +519,6 @@
       color: var(--rose-dark);
     }
 
-    /* 4. Lịch ngày cưới, lịch tháng âm dương & nút "Thêm vào lịch" */
     .calendar-card {
       position: relative;
       overflow: hidden;
@@ -683,7 +684,6 @@
       cursor: pointer;
     }
 
-    /* 5. Bản đồ chỉ đường, nút Hộp Mừng Cưới, form lưu bút & popup xác nhận tham dự */
     .location-card {
       background: var(--card-bg);
       border: 1px solid var(--line);
@@ -1261,7 +1261,6 @@
     <p class="footer-note">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi</p>
   </main>
 
-  <!-- Modal Hộp Mừng Cưới (Chỉ mã QR MB của Vợ) -->
   <div class="qr-modal-backdrop" id="qr-modal-backdrop" onclick="if(event.target===this) closeBrideQrModal()">
     <div class="qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
       <button type="button" class="sheet-close-x" onclick="closeBrideQrModal()" aria-label="Đóng">×</button>
@@ -1279,7 +1278,6 @@
     </div>
   </div>
 
-  <!-- Bottom-sheet xác nhận tham dự -->
   <div class="rsvp-sheet-backdrop" id="rsvp-sheet-backdrop" onclick="if(event.target===this) closeRsvpSheet()">
     <div class="rsvp-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <button type="button" class="sheet-close-x" onclick="closeRsvpSheet()" aria-label="Đóng">×</button>
@@ -1324,6 +1322,7 @@
       coupleDisplay: "Hồng Nhung & Viết Khiêm",
       coverDate: "19 tháng 12, 2026",
       ovalPhoto: "./DSC02983.jpg",
+      audioSrc: "./mai_mai_ben_nhau.mp3",
       botanicalBgImage: "",
       highlightDay: 19,
       eventStartISO: "2026-12-19T17:30:00+07:00",
@@ -1340,14 +1339,14 @@
         rawStk: "262631012002"
       },
       album8: [
-        { src: "./DSC02587.jpg", label: "Khoảnh khắc 1" },
-        { src: "./DSC03066.jpg", label: "Khoảnh khắc 2" },
-        { src: "./DSC03049.jpg", label: "Khoảnh khắc 3" },
-        { src: "./DSC02743.jpg", label: "Khoảnh khắc 4" },
-        { src: "./DSC03326.jpg", label: "Khoảnh khắc 5" },
-        { src: "./DSC02880.jpg", label: "Khoảnh khắc 6" },
-        { src: "./DSC02920.jpg", label: "Khoảnh khắc 7" },
-        { src: "./DSC03151.jpg", label: "Khoảnh khắc 8" }
+        { src: "./DSC02587.jpg", label: "Chung Một Nhịp Đập" },
+        { src: "./DSC03066.jpg", label: "Tựa Vai Bình Yên" },
+        { src: "./DSC03049.jpg", label: "Nắm Tay Dưới Nắng Mai" },
+        { src: "./DSC02743.jpg", label: "Lời Hẹn Trăm Năm" },
+        { src: "./DSC03326.jpg", label: "Vòng Hoa Ngày Chung Đôi" },
+        { src: "./DSC02880.jpg", label: "Dưới Vòm Hoa Hồng" },
+        { src: "./DSC02920.jpg", label: "Trao Nhau Ánh Mắt" },
+        { src: "./DSC03151.jpg", label: "Hạnh Phúc Bắt Đầu" }
       ]
     };
 
@@ -1485,7 +1484,15 @@
 
     const weddingAudio = document.getElementById("wedding-audio");
     const waveMusicBtn = document.getElementById("wave-music-btn");
+    if (BRIDE_INVITE_CONFIG.audioSrc && weddingAudio.getAttribute("src") !== BRIDE_INVITE_CONFIG.audioSrc) {
+      weddingAudio.src = BRIDE_INVITE_CONFIG.audioSrc;
+    }
 
+    let audioReady = false;
+    weddingAudio.addEventListener("canplaythrough", () => { audioReady = true; });
+    weddingAudio.addEventListener("error", () => {
+      console.warn("Không tải được file nhạc:", weddingAudio.currentSrc);
+    });
     weddingAudio.addEventListener("play", () => {
       waveMusicBtn.classList.add("playing");
     });
@@ -1493,13 +1500,25 @@
       waveMusicBtn.classList.remove("playing");
     });
 
+    async function ensureMusicPlaying() {
+      if (!weddingAudio.getAttribute("src")) return false;
+      try {
+        weddingAudio.volume = 0.85;
+        await weddingAudio.play();
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
     async function toggleWaveMusic() {
       if (!weddingAudio.getAttribute("src")) return;
       if (weddingAudio.paused) {
-        try {
-          weddingAudio.volume = 0.85;
-          await weddingAudio.play();
-        } catch (err) {}
+        const ok = await ensureMusicPlaying();
+        if (!ok) {
+          weddingAudio.load();
+          await ensureMusicPlaying();
+        }
       } else {
         weddingAudio.pause();
       }
@@ -1511,11 +1530,13 @@
       if (burstAmbient) {
         burstAmbient(window.innerWidth / 2, window.innerHeight / 2, 14);
       }
-      if (weddingAudio.paused) {
-        try {
-          weddingAudio.volume = 0.85;
-          await weddingAudio.play();
-        } catch (err) {}
+      const started = await ensureMusicPlaying();
+      if (!started) {
+        const retryOnce = async () => {
+          await ensureMusicPlaying();
+          document.removeEventListener("pointerdown", retryOnce);
+        };
+        document.addEventListener("pointerdown", retryOnce, { once: true });
       }
     }
 
