@@ -7,7 +7,6 @@
 
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:site_name" content="Thiệp cưới — Hồng Nhung & Viết Khiêm" />
-  <meta property="og:url" content="https://phamvietkhiem.github.io/thiep-cuoi_cua_Nhung/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Thiệp cưới — Hồng Nhung & Viết Khiêm" />
   <meta property="og:description" content="Trân trọng báo tin lễ thành hôn của chúng tôi — 19.12.2026 tại Trung tâm tiệc cưới Tân An, Hải Phòng." />
@@ -1074,7 +1073,7 @@
 <body>
 
   <canvas id="ambient-canvas"></canvas>
-  <audio id="wedding-audio" src="./mai_mai_ben_nhau.mp3" loop preload="auto"></audio>
+  <audio id="wedding-audio" src="./mai_mai_ben_nhau.m4a" loop preload="auto"></audio>
 
   <div id="cover">
     <div class="cover-box">
@@ -1322,7 +1321,7 @@
       coupleDisplay: "Hồng Nhung & Viết Khiêm",
       coverDate: "19 tháng 12, 2026",
       ovalPhoto: "./DSC02983.jpg",
-      audioSrc: "./mai_mai_ben_nhau.mp3",
+      audioSrc: "./mai_mai_ben_nhau.m4a",
       botanicalBgImage: "",
       highlightDay: 19,
       eventStartISO: "2026-12-19T17:30:00+07:00",
@@ -1488,8 +1487,6 @@
       weddingAudio.src = BRIDE_INVITE_CONFIG.audioSrc;
     }
 
-    let audioReady = false;
-    weddingAudio.addEventListener("canplaythrough", () => { audioReady = true; });
     weddingAudio.addEventListener("error", () => {
       console.warn("Không tải được file nhạc:", weddingAudio.currentSrc);
     });
