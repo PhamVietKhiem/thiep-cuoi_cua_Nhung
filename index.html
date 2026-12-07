@@ -45,7 +45,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       overflow-x: clip;
       width: 100%;
     }
@@ -73,6 +72,20 @@
 
     .serif {
       font-family: 'Cormorant Garamond', 'Lora', serif;
+    }
+
+    /* Hiệu ứng cuộn tới đâu hiện tới đó */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-shown {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     #ambient-canvas {
@@ -1107,7 +1120,7 @@
         </div>
       </div>
 
-      <div class="info-panel">
+      <div class="info-panel reveal-on-scroll">
         <h2 class="panel-heading">Thông Tin Lễ Cưới</h2>
 
         <div class="two-col-families">
@@ -1144,7 +1157,7 @@
       </div>
     </section>
 
-    <section class="section-block" id="album-block">
+    <section class="section-block reveal-on-scroll" id="album-block">
       <p class="section-eyebrow">Album Ảnh</p>
       <div class="coverflow-box">
         <button type="button" class="cf-arrow prev" onclick="stepCoverflow(-1)" aria-label="Ảnh trước">‹</button>
@@ -1152,11 +1165,11 @@
 
         <div class="coverflow-viewport" id="coverflow-viewport"></div>
 
-        <div class="cf-counter" id="cf-counter">1 / 8</div>
+        <div class="cf-counter" id="cf-counter">1 / 7</div>
       </div>
     </section>
 
-    <section class="section-block" id="calendar-block">
+    <section class="section-block reveal-on-scroll" id="calendar-block">
       <p class="section-eyebrow">Thời Gian Hôn Lễ</p>
       <div class="calendar-card">
         <div class="big-time" id="cal-main-time">17:30</div>
@@ -1199,7 +1212,7 @@
       </div>
     </section>
 
-    <section class="section-block" id="location-block">
+    <section class="section-block reveal-on-scroll" id="location-block">
       <p class="section-eyebrow">Địa Điểm Tổ Chức</p>
       <div class="location-card">
         <div class="action-btn-row">
@@ -1237,7 +1250,7 @@
       </div>
     </section>
 
-    <section class="section-block" id="guestbook-block">
+    <section class="section-block reveal-on-scroll" id="guestbook-block">
       <p class="section-eyebrow">Sổ Lưu Bút</p>
       <div class="guestbook-box">
         <div class="guestbook-layout">
@@ -1261,7 +1274,7 @@
       </div>
     </section>
 
-    <p class="footer-note">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi</p>
+    <p class="footer-note reveal-on-scroll">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi</p>
   </main>
 
   <div class="qr-modal-backdrop" id="qr-modal-backdrop" onclick="if(event.target===this) closeBrideQrModal()">
@@ -1342,14 +1355,13 @@
         accountInfo: "MB Bank — 2626 3101 2002",
         rawStk: "262631012002"
       },
-      album8: [
+      album7: [
         { src: "./DSC02587.jpg", label: "Chung Một Nhịp Đập" },
         { src: "./DSC03066.jpg", label: "Tựa Vai Bình Yên" },
         { src: "./DSC03049.jpg", label: "Nắm Tay Dưới Nắng Mai" },
         { src: "./DSC02743.jpg", label: "Lời Hẹn Trăm Năm" },
         { src: "./DSC03326.jpg", label: "Vòng Hoa Ngày Chung Đôi" },
         { src: "./DSC02880.jpg", label: "Dưới Vòm Hoa Hồng" },
-        { src: "./DSC02920.jpg", label: "Trao Nhau Ánh Mắt" },
         { src: "./DSC03151.jpg", label: "Hạnh Phúc Bắt Đầu" }
       ]
     };
@@ -1373,6 +1385,100 @@
     document.getElementById("btn-open-maps-badge").href = `https://www.google.com/maps/search/?api=1&query=${encodedQ}`;
     document.getElementById("link-directions-arrow").href = `https://www.google.com/maps/dir/?api=1&destination=${encodedQ}`;
     document.getElementById("google-map-embed").src = `https://maps.google.com/maps?q=${encodedQ}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+
+    // Hiệu ứng cuộn tới đâu hiện tới đó
+    (function initScrollReveal() {
+      const els = Array.from(document.querySelectorAll(".reveal-on-scroll"));
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("is-shown"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-shown");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      );
+      els.forEach((el) => io.observe(el));
+    })();
+
+    // Tự động cuộn nhẹ sau khi mở thiệp, dừng khi chạm/giữ/cuộn tay và tiếp tục lại sau khi thả tay
+    let autoScrollTimer = null;
+    let autoScrollActive = false;
+    let autoScrollPausedUntil = 0;
+    let isUserTouching = false;
+    let lastProgrammaticScrollY = window.scrollY;
+
+    function pauseAutoScroll(ms = 2600) {
+      autoScrollPausedUntil = performance.now() + ms;
+    }
+
+    function stepAutoScroll() {
+      if (!autoScrollActive) return;
+
+      const now = performance.now();
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const modalOpen =
+        document.getElementById("qr-modal-backdrop")?.classList.contains("open") ||
+        document.getElementById("rsvp-sheet-backdrop")?.classList.contains("open");
+
+      if (!isUserTouching && !document.hidden && !modalOpen && now >= autoScrollPausedUntil) {
+        if (window.scrollY < maxScroll - 2) {
+          const nextY = Math.min(maxScroll, window.scrollY + 1);
+          lastProgrammaticScrollY = nextY;
+          window.scrollTo(0, nextY);
+        } else {
+          autoScrollActive = false;
+          return;
+        }
+      }
+
+      autoScrollTimer = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function startAutoScrollAfterOpen(delayMs = 950) {
+      autoScrollActive = true;
+      autoScrollPausedUntil = performance.now() + delayMs;
+      if (!autoScrollTimer) {
+        autoScrollTimer = requestAnimationFrame(stepAutoScroll);
+      }
+    }
+
+    window.addEventListener("pointerdown", () => {
+      isUserTouching = true;
+      pauseAutoScroll(2800);
+    }, { passive: true });
+
+    window.addEventListener("pointerup", () => {
+      isUserTouching = false;
+      pauseAutoScroll(2200);
+    }, { passive: true });
+
+    window.addEventListener("touchstart", () => {
+      isUserTouching = true;
+      pauseAutoScroll(2800);
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => {
+      isUserTouching = false;
+      pauseAutoScroll(2200);
+    }, { passive: true });
+
+    window.addEventListener("wheel", () => {
+      pauseAutoScroll(2800);
+    }, { passive: true });
+
+    window.addEventListener("scroll", () => {
+      if (Math.abs(window.scrollY - lastProgrammaticScrollY) > 2) {
+        pauseAutoScroll(2400);
+      }
+      lastProgrammaticScrollY = window.scrollY;
+    }, { passive: true });
 
     let burstAmbient = null;
     (function initPeachBlossoms() {
@@ -1532,6 +1638,7 @@
       if (burstAmbient) {
         burstAmbient(window.innerWidth / 2, window.innerHeight / 2, 14);
       }
+      startAutoScrollAfterOpen(950);
       const started = await ensureMusicPlaying();
       if (!started) {
         const retryOnce = async () => {
@@ -1593,9 +1700,9 @@
 
     const cfViewport = document.getElementById("coverflow-viewport");
     const cfCounter = document.getElementById("cf-counter");
-    const totalSlides = BRIDE_INVITE_CONFIG.album8.length;
+    const totalSlides = BRIDE_INVITE_CONFIG.album7.length;
 
-    cfViewport.innerHTML = BRIDE_INVITE_CONFIG.album8.map((item, i) => `
+    cfViewport.innerHTML = BRIDE_INVITE_CONFIG.album7.map((item, i) => `
       <figure class="cf-slide" data-idx="${i}" onclick="jumpToSlide(${i})">
         <div class="cf-photo">
           <img src="${item.src}" alt="${item.label} — ${BRIDE_INVITE_CONFIG.coupleDisplay}" />
